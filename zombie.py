@@ -29,7 +29,7 @@ class Zombie:
                 Zombie.images[name] = [load_image("./zombie/"+ name + " (%d)" % i + ".png") for i in range(1, 11)]
 
     def __init__(self):
-        self.wv, self.hv = 200, 200
+        self.wv, self.hv = 100, 100
         self.x, self.y = random.randint(1600-800, 1600), (120/200)*self.hv + 30
         self.load_images()
         self.frame = random.randint(0, 9)
@@ -37,7 +37,7 @@ class Zombie:
 
 
     def get_bb(self):
-        return self.x - 100, self.y - 100, self.x + 100, self.y + 100
+        return self.x - self.wv/2, self.y - self.hv/2, self.x + self.wv/2, self.y + self.hv/2
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
