@@ -34,7 +34,8 @@ class Zombie:
         self.load_images()
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1,1])
-
+        self.init_wv=self.wv
+        self.init_hv=self.hv
 
     def get_bb(self):
         return self.x - self.wv/2, self.y - self.hv/2, self.x + self.wv/2, self.y + self.hv/2
@@ -60,6 +61,12 @@ class Zombie:
     def handle_event(self, event):
         pass
 
-    def handle_collision(self, group, other):
-
+    def handle_collision(self, group, other ):
+        if group == 'zombie:ball' and (other.stopped == False):
+            if self.wv == self.init_wv // 2 and self.hv == self.init_hv // 2:
+                game_world.remove_object(self)
+            else:
+                self.wv = self.wv // 2
+                self.hv = self.hv // 2
+                self.y = (120 / 200) * self.hv + 30
         pass
