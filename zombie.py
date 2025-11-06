@@ -29,7 +29,7 @@ class Zombie:
                 Zombie.images[name] = [load_image("./zombie/"+ name + " (%d)" % i + ".png") for i in range(1, 11)]
 
     def __init__(self):
-        self.wv, self.hv = 100, 100
+        self.wv, self.hv = 200, 200
         self.x, self.y = random.randint(1600-800, 1600), (120/200)*self.hv + 30
         self.load_images()
         self.frame = random.randint(0, 9)
@@ -61,4 +61,5 @@ class Zombie:
         pass
 
     def handle_collision(self, group, other):
+
         pass
